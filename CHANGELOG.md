@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.2a1](https://github.com/LeMetadatarr/pyimdb/tree/0.0.2a1) (2026-12-22)
+
+[Full Changelog](https://github.com/LeMetadatarr/pyimdb/compare/0.0.1a1...0.0.2a1)
+
+**Merged pull requests:**
+
+- fix\(ci\): pass only the secrets each reusable workflow declares [\#8](https://github.com/LeMetadatarr/pyimdb/pull/8) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.1a1](https://github.com/LeMetadatarr/pyimdb/tree/0.0.1a1) (2026-08-14)
 
 [Full Changelog](https://github.com/LeMetadatarr/pyimdb/compare/452e40e34808b688b8b5ed0ea3aa61c34f80fa6a...0.0.1a1)
