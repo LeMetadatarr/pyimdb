@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.3a1](https://github.com/LeMetadatarr/pyimdb/tree/0.0.3a1) (2026-12-22)
+
+[Full Changelog](https://github.com/LeMetadatarr/pyimdb/compare/0.0.2a1...0.0.3a1)
+
+**Merged pull requests:**
+
+- fix\(ci\): require Python 3.11 or later [\#11](https://github.com/LeMetadatarr/pyimdb/pull/11) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.2a1](https://github.com/LeMetadatarr/pyimdb/tree/0.0.2a1) (2026-12-22)
 
 [Full Changelog](https://github.com/LeMetadatarr/pyimdb/compare/0.0.1a1...0.0.2a1)
