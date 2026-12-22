@@ -11,6 +11,8 @@
 
 ## Install
 
+Install from a clone. Do not install `pyimdb` from PyPI: that is another project.
+
 ```bash
 pip install -e .            # core (requests + unblock_requests)
 pip install -e .[stealth]   # adds curl_cffi TLS impersonation
