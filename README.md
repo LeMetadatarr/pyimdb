@@ -17,6 +17,8 @@ No OMDb / official IMDb API key is used or needed.
 
 ## Install
 
+Install from a clone. Do not install `pyimdb` from PyPI: that is another project.
+
 ```bash
 pip install -e .            # core
 pip install -e .[stealth]   # + curl_cffi TLS impersonation

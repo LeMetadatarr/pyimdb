@@ -10,8 +10,14 @@ A user asks about a film, TV show, or person ("What year did Inception come out?
 
 ## Install
 
+Install from a clone. Do not install `pyimdb` from PyPI: that is another project.
+
 ```bash
-pip install pyimdb
+git clone https://github.com/LeMetadatarr/pyimdb
+cd pyimdb
+uv venv
+source .venv/bin/activate
+uv pip install --prerelease=allow .
 ```
 
 ## Core operations
