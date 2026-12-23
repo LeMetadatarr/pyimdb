@@ -1,72 +1,49 @@
-# Hugging Face datasets
+# Export
+<!-- agent-hint
+covers: row configs and JSON Lines
+source: pyimdb/dataset.py
+generated: no
+verify: python ../.github/scripts/check_examples.py
+see: bulk-datasets.md
+-->
 
-`pyimdb.dataset` flattens the IMDb bulk dumps into tabular rows, one HF dataset
-**config** per dump. Each config is a streaming row flattener over
-[`pyimdb.bulk`](bulk-datasets.md). It never materializes a whole dump in
-memory.
+`pyimdb.dataset` writes flat rows. The dataset files are for personal and non-commercial use only, see [PROVENANCE.md](../PROVENANCE.md). This also applies to what you make from them.
 
-> ## Provenance & licence (read this first)
->
-> The IMDb bulk datasets are licensed for **PERSONAL AND NON-COMMERCIAL USE
-> ONLY**. See <https://developer.imdb.com/non-commercial-datasets/> and
-> `PROVENANCE.md`. Any dataset built from these dumps inherits that restriction.
-> **Do not publish or redistribute these datasets commercially**, and do not
-> imply commercial redistribution rights. Carry the licence and attribution
-> ("Information courtesy of IMDb (https://www.imdb.com). Used with permission.")
-> in any dataset card.
+| Config | Source | Columns besides `imdb_id` |
+| :--- | :--- | :--- |
+| `titles` | `title.basics` | `title_type`, `primary_title`, `original_title`, `is_adult`, `start_year`, `end_year`, `runtime_minutes`, `genres` |
+| `names` | `name.basics` | `primary_name`, `birth_year`, `death_year`, `primary_professions`, `known_for_titles` |
+| `ratings` | `title.ratings` | `average_rating`, `num_votes` |
+| `principals` | `title.principals` | `name_id`, `ordering`, `category`, `job`, `characters` |
+| `akas` | `title.akas` | `ordering`, `title`, `region`, `language`, `types`, `attributes`, `is_original_title` |
+| `crew` | `title.crew` | `directors`, `writers` |
+| `episodes` | `title.episode` | `series_id`, `season_number`, `episode_number` |
+| `technical_specs` | GraphQL, one request for each title | the fields of [`TechnicalSpecs`](graphql.md), with `is_color` and `is_silent` |
 
-## Configs
-
-| config | source dump | join key | notable columns |
-| --- | --- | --- | --- |
-| `titles` | title.basics | `imdb_id` (tconst) | title_type, primary_title, start_year, genres |
-| `names` | name.basics | `imdb_id` (nconst) | primary_name, birth_year, known_for_titles |
-| `ratings` | title.ratings | `imdb_id` (tconst) | average_rating, num_votes |
-| `principals` | title.principals | `imdb_id`×`name_id` | category, job, characters |
-| `akas` | title.akas | `imdb_id` (titleId) | title, region, language |
-| `crew` | title.crew | `imdb_id` (tconst) | directors, writers |
-| `episodes` | title.episode | `imdb_id`×`series_id` | season_number, episode_number |
-
-Every row carries `imdb_id`, so the configs join cleanly for cross-referencing
-across sources.
-
-## Streaming rows
-
-```python
+```py
 from pyimdb import dataset
 
 for row in dataset.rows("ratings", limit=100):
-    print(row)                       # {"imdb_id": ..., "average_rating": ...}
+    print(row)
 
-dataset.title_rows()
-dataset.name_rows()
-dataset.principal_rows()
-dataset.aka_rows()
-dataset.crew_rows()
-dataset.episode_rows()
+dataset.export_jsonl("ratings", "ratings.jsonl")
+dataset.export_all("imdb_dataset", configs=("titles", "ratings"), limit=1000)
 ```
 
-## Export to JSON Lines
+Give `configs=` to `export_all`. Without it, it also makes `technical_specs`, which sends one request to IMDb for each film.
 
-```python
-dataset.export_jsonl("ratings", "ratings.jsonl")          # one config
-dataset.export_all("imdb_dataset", limit=1000)            # all seven configs
-```
+- `export_jsonl` overwrites the file and returns the number of rows.
+- `technical_specs` takes `title_types` (by default `movie`, `short`, `tvMovie`, `tvSpecial`) and `seen_ids`, a set of ids to leave out. It leaves out a title whose request fails, without a message. It does not wait between requests.
+- There are also `title_rows`, `name_rows`, `rating_rows`, `principal_rows`, `aka_rows`, `crew_rows`, `episode_rows` and `technical_specs_rows`.
 
-`export_jsonl` streams end to end (download → gzip → TSV → JSON line). Pass
-`limit=N` to cap rows, or `path=` to read a specific local `.tsv.gz`.
+With the package `datasets`, a config becomes a dataset:
 
-## Building a `datasets.DatasetDict`
-
-```python
-from datasets import Dataset, DatasetDict
+```py
+from datasets import Dataset
 from pyimdb import dataset
 
-dd = DatasetDict({
-    cfg: Dataset.from_generator(lambda c=cfg: dataset.rows(c))
-    for cfg in ("ratings", "titles")
-})
+Dataset.from_generator(lambda: dataset.rows("ratings"))
 ```
 
 ---
-[← IDs](ids.md) · [Home](../README.md) · [Reverse-engineered endpoints →](reverse-engineering.md)
+[← Prev](ids.md) · [Home](index.md) · [Next →](reverse-engineering.md)
