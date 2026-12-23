@@ -1,88 +1,41 @@
-# GraphQL: rich live detail
+# Details
+<!-- agent-hint
+covers: get_title_detail, get_name_detail, get_technical_specs
+source: pyimdb/graphql.py
+generated: no
+verify: python ../.github/scripts/check_examples.py
+see: reverse-engineering.md
+-->
 
-`pyimdb.get_title_detail` / `pyimdb.get_name_detail` call IMDb's private
-GraphQL endpoint at `caching.graphql.imdb.com`. It needs no API key and is not
-WAF-gated, so it is the reliable path for detail — cast with character names,
-plot, localized titles, certificates, and biography — beyond what the
-suggestion API or bulk datasets carry.
-
-See [reverse-engineered endpoints](reverse-engineering.md#4-private-graphql-cachinggraphqlimdbcom)
-for the raw request/response shapes this module builds on.
-
-## Title detail
-
-```python
+```py
 import pyimdb
 
-detail = pyimdb.get_title_detail("tt1375666")
-print(detail.primary_title, detail.start_year, detail.average_rating, detail.num_votes)
-print(detail.plot)
-for c in detail.credits[:5]:
-    print(c.category, c.name, c.characters)
+title = pyimdb.get_title_detail("tt1375666")
+name = pyimdb.get_name_detail("nm0000093")
+specs = pyimdb.get_technical_specs("tt1375666")
 ```
 
-`get_title_detail(imdb_id)` returns a [`TitleDetail`](#titledetail-fields).
+A reply without the title or name raises `ValueError`. An HTTP error status raises the error of the session.
 
-### `TitleDetail` fields
+## `TitleDetail`
 
-| Field | Type | Notes |
-| --- | --- | --- |
-| `imdb_id` | `str` | canonical `tt…` |
-| `title_type` | `str` | raw type id, e.g. `movie` |
-| `title_type_text` | `str` | display label, e.g. `Movie` |
-| `primary_title` | `Optional[str]` | |
-| `start_year` | `Optional[int]` | |
-| `end_year` | `Optional[int]` | series end year |
-| `runtime_seconds` | `Optional[int]` | see also `.runtime_minutes` property |
-| `average_rating` | `Optional[float]` | |
-| `num_votes` | `Optional[int]` | |
-| `plot` | `Optional[str]` | plain text |
-| `genres` | `List[str]` | |
-| `image_url` / `image_width` / `image_height` | | primary poster image |
-| `is_adult` | `Optional[bool]` | |
-| `release_day` / `release_month` / `release_year` / `release_country` | | |
-| `credits` | `List[CreditEntry]` | `.name_id`, `.name`, `.category`, `.characters` |
-| `akas` | `List[AkaEntry]` | `.text`, `.country_id`, `.country`, `.language_id`, `.language` |
-| `certificates` | `List[CertificateEntry]` | `.rating`, `.country_id`, `.country`, `.rating_reason` |
+`imdb_id`, `title_type`, `title_type_text`, `primary_title`, `start_year`, `end_year`, `runtime_seconds`, `average_rating`, `num_votes`, `plot`, `genres`, `image_url`, `image_width`, `image_height`, `is_adult`, `release_day`, `release_month`, `release_year`, `release_country`, `credits`, `akas`, `certificates`.
 
-Convenience properties: `.runtime_minutes`, `.directors`, `.writers`, `.cast`
-(each filters `.credits` by category), `.url`. `.to_title()` downcasts to the
-flat [`Title`](models.md) model. `.to_dict()` serializes recursively.
+- `credits` holds the principal credits only: `CreditEntry(name_id, name, category, characters)`.
+- `akas` holds 20 titles at most: `AkaEntry(text, country_id, country, language_id, language)`.
+- `certificates` holds 10 at most: `CertificateEntry(rating, country_id, country, rating_reason)`.
+- Properties: `runtime_minutes`, `directors`, `writers`, `cast`, `url`.
+- `to_title()` gives a [`Title`](models.md), with `original_title` equal to `primary_title`.
 
-## Name detail
+## `NameDetail`
 
-```python
-import pyimdb
+`imdb_id`, `primary_name`, `birth_year`, `birth_month`, `birth_day`, `death_year`, `death_month`, `death_day`, `primary_professions`, `image_url`, `image_width`, `image_height`, `known_for` (5 at most, `KnownForEntry(imdb_id, title, year)`), `bio`. It has `url` and `to_name()`.
 
-person = pyimdb.get_name_detail("nm0000093")
-print(person.primary_name, person.birth_year)
-for kf in person.known_for:
-    print(kf.imdb_id, kf.title, kf.year)
-```
+## `TechnicalSpecs`
 
-`get_name_detail(imdb_id)` returns a [`NameDetail`](#namedetail-fields).
+`imdb_id`, `colorations`, `coloration_concept_ids`, `sound_mixes`, `sound_mix_ids`, `aspect_ratios`, `cameras`, `negative_formats`, `printed_formats`, `processes`, `laboratories`, `film_lengths`. The properties `is_color` and `is_silent` are `None` when IMDb gives no value. A title with colour and black and white has `is_color` `True`.
 
-### `NameDetail` fields
-
-| Field | Type | Notes |
-| --- | --- | --- |
-| `imdb_id` | `str` | canonical `nm…` |
-| `primary_name` | `Optional[str]` | |
-| `birth_year` / `birth_month` / `birth_day` | | |
-| `death_year` / `death_month` / `death_day` | | |
-| `primary_professions` | `List[str]` | |
-| `image_url` / `image_width` / `image_height` | | primary headshot |
-| `known_for` | `List[KnownForEntry]` | `.imdb_id`, `.title`, `.year` |
-| `bio` | `Optional[str]` | plain text |
-
-`.to_name()` downcasts to the flat [`Name`](models.md) model. `.to_dict()`
-serializes recursively.
-
-## Errors
-
-`get_title_detail` / `get_name_detail` raise `requests.HTTPError` on a
-non-2xx response and `ValueError` if the API returns no data for the id
-(e.g. an id that does not exist).
+All three records have `to_dict()`.
 
 ---
-[← Search](search.md) · [Home](../README.md) · [Bulk datasets →](bulk-datasets.md)
+[← Prev](search.md) · [Home](index.md) · [Next →](bulk-datasets.md)
