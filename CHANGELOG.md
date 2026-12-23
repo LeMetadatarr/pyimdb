@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.4a3](https://github.com/LeMetadatarr/pyimdb/tree/0.0.4a3) (2026-12-23)
+
+[Full Changelog](https://github.com/LeMetadatarr/pyimdb/compare/0.0.4a2...0.0.4a3)
+
+**Merged pull requests:**
+
+- test: skip a live test only for a network error or a block [\#17](https://github.com/LeMetadatarr/pyimdb/pull/17) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.4a2](https://github.com/LeMetadatarr/pyimdb/tree/0.0.4a2) (2026-12-22)
 
 [Full Changelog](https://github.com/LeMetadatarr/pyimdb/compare/0.0.4a1...0.0.4a2)
