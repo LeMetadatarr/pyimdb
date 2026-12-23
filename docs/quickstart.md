@@ -32,8 +32,9 @@ All calls share one `CloudflareSession` of [unblock_requests](https://github.com
 | Variable | Meaning |
 | :--- | :--- |
 | `PYIMDB_TRANSPORT` | Mode of `unblock_requests` |
-| `PYIMDB_FLARESOLVERR_URL` | FlareSolverr server |
+| `PYIMDB_FLARESOLVERR_URL` | FlareSolverr server, for every `GET` request. Set it only for the [page crawl](page-crawl.md) |
 | `PYIMDB_FLARESOLVERR_TIMEOUT` | Milliseconds |
+| `PYIMDB_PROXY_ON_429` | `1`: try again through rotating proxies after a status 429. Needs the extra `anon` |
 | `PYIMDB_CACHE_DIR` | Folder of the dataset files, `~/.cache/pyimdb` by default |
 
 A request waits 30 seconds. An HTTP error status raises the error of the session.

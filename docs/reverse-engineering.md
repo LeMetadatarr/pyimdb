@@ -49,7 +49,7 @@ The queries are in `pyimdb/graphql.py`. Saved replies are in `tests/fixtures/`.
 
 `https://www.imdb.com/title/<tt>/` and `https://www.imdb.com/name/<nm>/`.
 
-A reply counts as a bot check when it is empty, when its first 2,000 characters hold `just a moment`, `challenge-platform`, `cf-mitigated` or `/errors/`, or when it has no `ld+json` and no `__NEXT_DATA__`.
+A reply counts as a bot check when it is empty, when its first 2,000 characters hold `just a moment`, `challenge-platform`, `cf-mitigated` or `/errors/`, or when it has no `ld+json` and its first 2,000 characters have no `__NEXT_DATA__`.
 
 | Page | Fields of `ld+json` that are read |
 | :--- | :--- |

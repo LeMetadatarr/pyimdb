@@ -1,6 +1,6 @@
 # Provenance & licensing
 
-`pyimdb` reads structured metadata from IMDb through three sources. Their terms
+`pyimdb` reads structured metadata from IMDb through four sources. Their terms
 differ — know which path produced your data.
 
 ## Bulk datasets — PERSONAL & NON-COMMERCIAL USE ONLY
@@ -25,11 +25,16 @@ Used for resolving free-text queries to canonical ids. Fetch responsibly:
 respect throttling (`pyimdb.set_delay`) and use only for legitimate metadata
 cataloguing.
 
+## GraphQL API
+
+The public GraphQL service of the site, for the details of a title or a person.
+IMDb's Conditions of Use apply. `pyimdb.set_delay` does not slow these calls.
+
 ## Page crawl
 
 `https://www.imdb.com/title/...` and `/name/...` — subject to IMDb's
 Conditions of Use and a WAF that blocks automated access (HTTP 202). Only the
-embedded structured metadata (schema.org `ld+json`, `__NEXT_DATA__`) is parsed.
+embedded structured metadata (schema.org `ld+json`) is parsed.
 
 ## Scope
 

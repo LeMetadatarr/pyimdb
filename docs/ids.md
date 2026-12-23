@@ -29,7 +29,7 @@ True True
 | `name_to_extra` | `imdb_id`, `imdb_url`, `imdb_name`, `imdb_birth_year`, `imdb_death_year`, `imdb_professions`, `imdb_known_for`, `imdb_image_url` |
 | `hit_to_extra` | `imdb_id`, `imdb_url`, `imdb_primary_title` or `imdb_name`, `imdb_title_type`, `imdb_year`, `imdb_end_year`, `imdb_image_url`, `imdb_stars` |
 
-`imdb_genres`, `imdb_professions`, `imdb_known_for` and `imdb_stars` hold a JSON array.
+`imdb_genres`, `imdb_professions`, `imdb_known_for` and `imdb_stars` hold a JSON array. In `title_to_extra`, `imdb_title_type` is `unknown` when there is no type. In `hit_to_extra` it is the text of the service, such as `feature`.
 
 ---
 [← Prev](models.md) · [Home](index.md) · [Next →](dataset.md)
