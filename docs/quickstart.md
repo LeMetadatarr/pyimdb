@@ -37,7 +37,7 @@ All calls share one `CloudflareSession` of [unblock_requests](https://github.com
 | `PYIMDB_PROXY_ON_429` | `1`: try again through rotating proxies after a status 429. Needs the extra `anon` |
 | `PYIMDB_CACHE_DIR` | Folder of the dataset files, `~/.cache/pyimdb` by default |
 
-A request waits 30 seconds. An HTTP error status raises the error of the session.
+A direct request has a timeout of 30 seconds. A request through the FlareSolverr server has the time for one solve and 30 seconds more: 90 seconds at the start. The GraphQL calls are direct requests. An HTTP error status raises the error of the session.
 
 ---
 [← Prev](index.md) · [Home](index.md) · [Next →](search.md)
