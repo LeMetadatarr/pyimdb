@@ -1,74 +1,65 @@
-# Bulk datasets
+# Dataset files
+<!-- agent-hint
+covers: download, streams, lookups
+source: pyimdb/bulk.py
+generated: no
+verify: python ../.github/scripts/check_examples.py
+see: reverse-engineering.md
+-->
 
-The dataset backbone. IMDb publishes daily gzipped TSV dumps at
-`https://datasets.imdbws.com/` — no key required. They are large
-(`title.basics` is ~1.5 GB uncompressed, ~10M rows), so `pyimdb.bulk`
-**streams** every file: gzip-decompress on the fly and a `csv` reader yields
-one row dict at a time. Nothing loads a whole file into memory.
+IMDb publishes gzip files of tab-separated values at `https://datasets.imdbws.com/`. They are for personal and non-commercial use only. pyimdb reads them row by row.
 
-> **Licence:** the IMDb datasets are for **personal and non-commercial use
-> only**. See [dataset.md](dataset.md) and `PROVENANCE.md`. Do not redistribute
-> commercially.
+| Name | Typed stream | Record |
+| :--- | :--- | :--- |
+| `title.basics` | `stream_titles` | `Title` |
+| `title.ratings` | `stream_ratings` | `Rating` |
+| `title.akas` | `stream_akas` | `Aka` |
+| `title.episode` | `stream_episodes` | `Episode` |
+| `title.principals` | `stream_principals` | `Principal` |
+| `name.basics` | `stream_names` | `Name` |
+| `title.crew` | `stream_rows("title.crew")` | `dict` |
 
-## The seven dumps
+The files are large: `title.basics` is about 1.5 GB uncompressed, with about 10 million rows. A file is downloaded on the first use and then kept. pyimdb does not get a newer one by itself: use `bulk.download(name, force=True)`.
 
-| name | file | model | id column |
-| --- | --- | --- | --- |
-| `title.basics` | title.basics.tsv.gz | `Title` | `tconst` |
-| `title.ratings` | title.ratings.tsv.gz | `Rating` | `tconst` |
-| `title.akas` | title.akas.tsv.gz | `Aka` | `titleId` |
-| `title.crew` | title.crew.tsv.gz | (raw) | `tconst` |
-| `title.episode` | title.episode.tsv.gz | `Episode` | `tconst` |
-| `title.principals` | title.principals.tsv.gz | `Principal` | `tconst`×`nconst` |
-| `name.basics` | name.basics.tsv.gz | `Name` | `nconst` |
-
-IMDb encodes missing cells as `\N`; `pyimdb` decodes that to `None` / `[]`.
-
-## Cache + download
-
-Files cache under `~/.cache/pyimdb` (override with `PYIMDB_CACHE_DIR`) and are
-fetched on demand the first time you stream them.
-
-```python
+```py
 from pyimdb import bulk
 
-bulk.download("title.ratings")          # idempotent; streams to disk
-bulk.local_path("title.ratings")        # cache path
-bulk.cache_dir()                        # the cache directory
+bulk.download("title.ratings")
+bulk.local_path("title.ratings")
+bulk.cache_dir()
 ```
 
-## Streaming
+Each stream takes `limit=`, `download_if_missing=False` (raise `FileNotFoundError` in place of a download) and `path=` (read this file).
+
+## A made-up file
 
 ```python
+import gzip
+
 import pyimdb
 
-# typed streams (one model per row)
-for r in pyimdb.stream_ratings(limit=10): ...
-for t in pyimdb.stream_titles(): ...
-for n in pyimdb.stream_names(): ...
-pyimdb.stream_akas(); pyimdb.stream_episodes(); pyimdb.stream_principals()
+with gzip.open("ratings.tsv.gz", "wt", encoding="utf-8") as file:
+    file.write("tconst\taverageRating\tnumVotes\ntt0000001\t7.5\t\\N\n")
 
-# raw row dicts (keyed by TSV header)
-for row in pyimdb.stream_rows("title.crew"): ...
+for rating in pyimdb.stream_ratings(path="ratings.tsv.gz"):
+    print(rating.imdb_id, rating.average_rating, rating.num_votes)
 ```
 
-Every stream takes `limit=N` (cap rows — great for sampling),
-`download_if_missing=False` (fail instead of fetching), and `path=` (read a
-specific local `.tsv.gz`, e.g. a test fixture).
+```text
+tt0000001 7.5 None
+```
+
+A cell `\N` is `None`, or an empty list.
 
 ## Lookups
 
-A linear scan over a dump — fine for a one-off, but prefer the
-[suggestion API](search.md) when you only need a label:
-
-```python
-pyimdb.bulk_find_title("tt1375666")   # Title (+ rating joined)
-pyimdb.find_rating("tt1375666")       # Rating
-pyimdb.bulk_find_name("nm0634240")    # Name
+```py
+pyimdb.bulk_find_title("tt1375666")   # with rating; with_rating=False leaves it out
+pyimdb.find_rating("tt1375666")
+pyimdb.bulk_find_name("nm0634240")
 ```
 
-## Streaming joins
+Each one reads the file from the start until it finds the id. To join two files, keep the ids that you need from one stream, then read the other, as [`examples/07_top_rated_movies.py`](../examples/07_top_rated_movies.py) does.
 
-To attach ratings to titles without loading either dump whole, build a bounded
-index from one stream and consult it while streaming the other — see
-`examples/07_top_rated_movies.py`.
+---
+[← Prev](graphql.md) · [Home](index.md) · [Next →](page-crawl.md)

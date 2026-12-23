@@ -5,7 +5,8 @@ from pyimdb import dataset
 
 def test_configs():
     assert set(dataset.CONFIGS) == {
-        "titles", "names", "ratings", "principals", "akas", "crew", "episodes"
+        "titles", "names", "ratings", "principals", "akas", "crew", "episodes",
+        "technical_specs",
     }
 
 

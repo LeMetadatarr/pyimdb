@@ -8,18 +8,28 @@ dynamic = ["version"]
 description = "Python metadata client for IMDb (suggestion API + bulk datasets + best-effort page crawl)"
 license = { text = "Apache-2.0" }
 authors = [{ name = "JarbasAi", email = "jarbasai@mailfence.com" }]
-requires-python = ">=3.8"
+requires-python = ">=3.11"
+classifiers = [
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Internet :: WWW/HTTP",
+    "Topic :: Multimedia :: Video",
+    "Intended Audience :: Developers",
+]
 dependencies = [
     "requests",
     "unblock_requests",
 ]
 
 [project.optional-dependencies]
+anon = ["anon_requests"]
 stealth = ["curl-cffi"]
 test = ["pytest"]
 
 [project.urls]
-Homepage = "https://github.com/TigreGotico/pyimdb"
+Homepage = "https://github.com/LeMetadatarr/pyimdb"
+Repository = "https://github.com/LeMetadatarr/pyimdb"
+Issues = "https://github.com/LeMetadatarr/pyimdb/issues"
 
 [tool.setuptools.dynamic]
 version = { attr = "pyimdb.version.__version__" }
@@ -28,6 +38,8 @@ version = { attr = "pyimdb.version.__version__" }
 include = ["pyimdb*"]
 
 [tool.pytest.ini_options]
+# Live tests are off by default. Run them with: pytest -m live
+addopts = "-m 'not live'"
 markers = [
     "live: hits the network (deselect with '-m \"not live\"')",
 ]

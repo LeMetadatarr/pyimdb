@@ -1,13 +1,15 @@
 """pyimdb — Python metadata client for IMDb.
 
-Three live data paths, in order of reliability:
+Four live data paths, in order of reliability / richness:
 
 - :mod:`pyimdb.search` — the **suggestion API** (no key, not WAF-gated).
 - :mod:`pyimdb.bulk` — the **bulk datasets** (no key; streaming gzip TSV).
+- :mod:`pyimdb.graphql` — **GraphQL live detail** (``caching.graphql.imdb.com``);
+  not WAF-gated, no key; rich cast/plot/akas/certs per title or person.
 - :mod:`pyimdb.title` / :mod:`pyimdb.name` — **page crawl**, best-effort and
   WAF-gated (HTTP 202); needs a FlareSolverr solver via the ``PYIMDB`` env.
 
-:mod:`pyimdb.ids` emits the canonical ``imdb_id`` anchor for metadatarr.
+:mod:`pyimdb.ids` emits the canonical ``imdb_id`` anchor for cross-referencing across sources.
 """
 from pyimdb.version import __version__
 from pyimdb.models import (
@@ -51,6 +53,18 @@ from pyimdb.ids import (
 )
 from pyimdb.name import get_name, parse_name
 from pyimdb.title import get_title, parse_title
+from pyimdb.graphql import (
+    get_title_detail,
+    get_name_detail,
+    get_technical_specs,
+    TitleDetail,
+    NameDetail,
+    CreditEntry,
+    AkaEntry,
+    CertificateEntry,
+    KnownForEntry,
+    TechnicalSpecs,
+)
 from pyimdb.transport import reset_session, set_delay, set_session
 
 __all__ = [
@@ -83,12 +97,23 @@ __all__ = [
     "bulk_find_title",
     "bulk_find_name",
     "find_rating",
+    # GraphQL live detail
+    "get_title_detail",
+    "get_name_detail",
+    "get_technical_specs",
+    "TitleDetail",
+    "NameDetail",
+    "CreditEntry",
+    "AkaEntry",
+    "CertificateEntry",
+    "KnownForEntry",
+    "TechnicalSpecs",
     # page crawl (best-effort)
     "get_title",
     "parse_title",
     "get_name",
     "parse_name",
-    # ids / metadatarr
+    # ids / external-id converters
     "ids",
     "canonical_imdb_id",
     "is_title_id",
