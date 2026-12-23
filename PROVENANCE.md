@@ -27,7 +27,8 @@ cataloguing.
 
 ## GraphQL API
 
-The public GraphQL service of the site, for the details of a title or a person.
+The public GraphQL service of the site, for the details and the
+technical specifications of a title, and the details of a person.
 IMDb's Conditions of Use apply. `pyimdb.set_delay` does not slow these calls.
 
 ## Page crawl

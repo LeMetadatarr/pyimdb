@@ -19,7 +19,7 @@ IMDb publishes gzip files of tab-separated values at `https://datasets.imdbws.co
 | `name.basics` | `stream_names` | `Name` |
 | `title.crew` | `stream_rows("title.crew")` | `dict` |
 
-`title.basics` is the largest file, about 1.5 GB with 10 million rows. A file is downloaded on the first use and then kept. pyimdb does not get a newer one by itself: use `bulk.download(name, force=True)`.
+The files are large: `title.basics` is about 1.5 GB uncompressed, with about 10 million rows. A file is downloaded on the first use and then kept. pyimdb does not get a newer one by itself: use `bulk.download(name, force=True)`.
 
 ```py
 from pyimdb import bulk
