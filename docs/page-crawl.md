@@ -15,6 +15,8 @@ IMDb answers many automatic requests with a bot check (HTTP 202) in place of the
 export PYIMDB_FLARESOLVERR_URL=http://localhost:8191
 ```
 
+## The parsers
+
 The parsers follow the schema.org shapes. The tests use made-up pages, not pages of the site: check the result. For details of a title or a person, use the [GraphQL calls](graphql.md).
 
 ## Parse a page that you have
