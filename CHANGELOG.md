@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.4a4](https://github.com/LeMetadatarr/pyimdb/tree/0.0.4a4) (2026-12-23)
+
+[Full Changelog](https://github.com/LeMetadatarr/pyimdb/compare/0.0.4a3...0.0.4a4)
+
+**Merged pull requests:**
+
+- docs: README, docs index, navigation and agent hints [\#20](https://github.com/LeMetadatarr/pyimdb/pull/20) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.4a3](https://github.com/LeMetadatarr/pyimdb/tree/0.0.4a3) (2026-12-23)
 
 [Full Changelog](https://github.com/LeMetadatarr/pyimdb/compare/0.0.4a2...0.0.4a3)
